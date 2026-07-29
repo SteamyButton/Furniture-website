@@ -1,0 +1,342 @@
+.filtering-form {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 36px;
+    background-color: $colorMain;
+    box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.32);
+    padding: 40px 48px;
+    z-index: 1;    
+    width: 540px;        
+
+    &__content-wrapper {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        row-gap: 32px;
+        column-gap: 64px;
+        max-height: 548px;                   
+    }
+
+    &__delivery {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        width: 190px;
+        padding: 0;
+        border: none;
+    }
+
+    &__header {
+        color: $colorSecond;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 20px;
+        margin-bottom: 16px;
+    }
+   
+    &__radio {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__input {
+        display: none;
+    }
+
+    &__label {
+        color: $colorSecond;
+        font-size: 14px;
+        font-weight: 400;
+        position: relative;
+        padding-left: 30px;
+        cursor: pointer;
+    }
+
+    &__label::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border: 1px solid #888888;
+        border-radius: 50%;
+        position: absolute;
+        left: 0;
+        background-color: #fff;
+    }
+
+    &__input:checked + &__label::before {
+        border-color: #000;
+        background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='black'/%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    &__price {
+        display: flex;
+        max-width: 190px;
+        justify-content: space-between;
+    }
+
+    &__text {
+        color: $colorSecond;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    &__range {
+        font-family: sans-serif;
+        font-size: 14px;
+        position: relative;
+        height: 10px;
+        width: 190px;
+        display: inline-block;
+        margin-top: -5px;
+    }
+
+    &__range input {
+        position: absolute;
+    }
+
+    &__slider {
+        width: 190px;
+        height: 10px;
+        overflow: hidden;
+        outline: none;
+    }
+
+    &__slider,
+    &__slider::-webkit-slider-runnable-track,
+    &__slider::-webkit-slider-thumb {
+        -webkit-appearance: none;                
+        background: none;
+    }
+
+    &__slider,
+    &__slider::-moz-range-track,
+    &__slider::-moz-range-thumb {
+        -moz-appearance: none;                        
+        appearance: none;    
+        background: transparent;
+        border: none;
+        outline: none;
+    }
+    
+   &__slider::-webkit-slider-runnable-track {
+        width: 200px;
+        height: 1px;
+        background: $colorSecond;
+    }
+
+    &__slider::-moz-range-track {
+        width: 200px;
+        height: 1px;
+        background: $colorSecond;
+    }
+
+    &__slider:nth-child(2)::-webkit-slider-runnable-track {
+        background: none;
+    }
+
+    &__slider:nth-child(2)::-moz-range-track {
+        background: none;
+    }
+
+    &__slider::-webkit-slider-thumb {
+        position: relative;
+        height: 8px;
+        width: 8px;
+        margin-top: -4px;
+        background: $colorSecond;
+        border: 1px solid $colorSecond;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    &__slider::-moz-range-thumb {
+        position: relative;
+        height: 8px;
+        width: 8px;
+        margin-top: -4px;
+        background: $colorSecond;
+        border: 1px solid $colorSecond;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 1;
+    }
+
+    &__slider::-webkit-slider-thumb:active {
+        cursor: grabbing;
+    }
+
+    &__slider::-moz-range-thumb:active {
+        cursor: grabbing;
+    }
+
+    &__slider:nth-child(1)::-webkit-slider-thumb {
+        z-index: 2;
+    }
+
+    &__slider:nth-child(1)::-moz-range-thumb {
+        z-index: 2;
+    }
+
+    &__slider {
+        pointer-events: none;
+    }
+
+    &__slider::-webkit-slider-thumb {
+        pointer-events: all;
+    }
+
+    &__slider::-moz-range-thumb {
+        pointer-events: all;
+    }
+
+    &__color {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 190px;
+        gap: 14px;
+    }
+
+    &__checkbox_check-colored {
+        width: 15px;
+        height: 15px;
+    }
+
+    &__checkbox {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    &__check-input {
+        display: none;
+    }
+
+    &__check-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+        padding-left: 30px;
+        font-size: 14px;
+    }
+
+    &__check-label::before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #888888;
+        position: absolute;
+        left: 0;
+        background-color: $colorMain;
+    }
+
+    &__check-input:checked + &__check-label::before {
+        background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='black'/%3E%3C/svg%3E%0A");
+        background-repeat: no-repeat;
+        background-position: center;
+        border-color: $colorSecond;
+    }
+
+    &__check-label--white::before {
+        background-color: #fff;
+        border-color: #808080;
+    }
+
+    &__check-label--black::before {
+        background-color: rgba(0, 0, 0, 1);
+        border-color: rgba(0, 0, 0, 1);
+    }
+
+    &__check-label--gray::before {
+        background-color: rgba(115, 115, 115, 1);
+        border-color: rgba(115, 115, 115, 1);
+    }
+
+    &__check-label--red::before {
+        background-color: rgba(255, 0, 0, 1);
+        border-color: rgba(255, 0, 0, 1);
+    }
+
+    &__check-label--orange::before {
+        background-color: rgba(255, 122, 65, 1);
+        border-color: rgba(255, 122, 65, 1);
+    }
+
+    &__check-label--yellow::before {
+        background-color: rgba(242, 203, 1, 1);
+        border-color: rgba(242, 203, 1, 1);
+    }
+
+    &__check-label--green::before {
+        background-color: rgba(0, 191, 42, 1);
+        border-color: rgba(0, 191, 42, 1);
+    }
+
+    &__check-label--teal::before {
+        background-color: rgba(28, 204, 151, 1);
+        border-color: rgba(28, 204, 151, 1);
+    }
+
+    &__check-label--light-blue::before {
+        background-color: rgba(0, 159, 227, 1);
+        border-color: rgba(0, 159, 227, 1);
+    }
+
+    &__check-label--blue::before {
+        background-color: rgba(0, 10, 248, 1);
+        border-color: rgba(0, 10, 248, 1);
+    }
+
+    &__check-label--purple::before {
+        background-color: rgba(103, 16, 214, 1);
+        border-color: rgba(103, 16, 214, 1);
+    }
+
+    &__check-label--violet::before {
+        background-color: rgba(157, 13, 181, 1);
+        border-color: rgba(157, 13, 181, 1);
+    }
+
+    &__check-label--lavender::before {
+        background-color: rgba(216, 154, 255, 1);
+        border-color: rgba(216, 154, 255, 1);
+    }
+
+    &__check-label--pink::before {
+        background-color: rgba(255, 101, 166, 1);
+        border-color: rgba(255, 101, 166, 1);
+    }
+
+    &__check-input:checked + &__check-label--black::before,
+    &__check-input:checked + &__check-label--blue::before,
+    &__check-input:checked + &__check-label--purple::before,
+    &__check-input:checked + &__check-label--violet::before,
+    &__check-input:checked + &__check-label--gray::before {
+        background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3L4.5 6.5L9 1' stroke='white'/%3E%3C/svg%3E%0A");
+    }
+    
+    &__button-item {
+        background: transparent;
+        border: 1px solid $colorSecond;
+        box-sizing: border-box;
+        border-radius: 20px;
+        max-width: 190px;
+        height: 40px;
+        font-size: 16px;
+        font-weight: 400;
+        color: $colorSecond;
+        padding: 10px 23px;
+        cursor: pointer;
+        align-self: flex-end;
+    }
+
+}
