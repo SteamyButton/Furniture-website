@@ -4,4 +4,4 @@
 Технологии: HTML5, CSS3, SCSS, Flexbox, CSS Grid, БЭМ, адаптивная вёрстка, SVG.
 
 Результат можно увидеть по ссылке:
-https://steamybutton.github.io/Furniture-website/
+https://steamybutton.github.io/furniture-store-layout/
